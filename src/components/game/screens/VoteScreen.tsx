@@ -74,14 +74,17 @@ export function VoteScreen() {
         ? "Partage des voix"
         : vote.result === "a"
           ? def.optionA
-          : def.optionB;
+          : vote.result === "c"
+            ? (def.optionC ?? "Troisième voie")
+            : def.optionB;
     return (
       <ScreenFrame>
         <TopMeta title={def.title} kicker="Le Cercle a tranché" />
         <p className="font-serif text-3xl leading-tight text-ivory">{label}</p>
-        <div className="mt-8 grid grid-cols-2 gap-3">
+        <div className={cn("mt-8 grid gap-3", def.optionC ? "grid-cols-3" : "grid-cols-2")}>
           <CountCard label={def.optionA} value={counts.a} active={vote.result === "a"} />
           <CountCard label={def.optionB} value={counts.b} active={vote.result === "b"} />
+          {def.optionC ? <CountCard label={def.optionC} value={counts.c} active={vote.result === "c"} /> : null}
         </div>
         <p className="mt-6 text-sm leading-relaxed text-muted">{def.proposal}</p>
         <StickyDock>
@@ -97,7 +100,7 @@ export function VoteScreen() {
     <ScreenFrame>
       <TopMeta title={def.title} kicker="Vote en cours" />
       <HowTo>
-        Lisez l'enjeu. Deux options, en bas. La majorité l'emporte. Votre influence monte si votre camp gagne.
+        Lisez l'enjeu. {def.optionC ? "Trois" : "Deux"} options, en bas. La majorité l'emporte. Une alliance copie votre voix.
       </HowTo>
       <p className="text-sm leading-relaxed text-muted">{def.proposal}</p>
 
@@ -152,6 +155,11 @@ export function VoteScreen() {
           <Button size="full" variant="gold" onClick={() => castVote("b")}>
             {def.optionB}
           </Button>
+          {def.optionC ? (
+            <Button size="full" variant="ghost" onClick={() => castVote("c")}>
+              {playerId === "pa" && voteId === "v9" ? "Un trio" : def.optionC}
+            </Button>
+          ) : null}
         </div>
       </StickyDock>
     </ScreenFrame>

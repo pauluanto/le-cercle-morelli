@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { CHARACTERS, POST_OPTIONS } from "@/lib/game/data";
 import { playerLine } from "@/lib/game/voices";
 import { useGameStore, targetableNpcs } from "@/lib/game/store";
-import type { ActionIntent, NpcId } from "@/lib/game/types";
+import { EXTRA_ACTION_COST, type ActionIntent, type NpcId } from "@/lib/game/types";
 import { cn } from "@/lib/utils";
 
 export function ActionScreen() {
@@ -15,6 +15,9 @@ export function ActionScreen() {
   const actionsLeft = useGameStore((s) => s.actionsLeft);
   const powerUses = useGameStore((s) => s.powerUses);
   const playerId = useGameStore((s) => s.playerId);
+  const influence = useGameStore((s) => s.influence);
+  const bought = useGameStore((s) => s.boughtActionThisPhase);
+  const buyAction = useGameStore((s) => s.buyAction);
   const you = CHARACTERS[playerId];
 
   if (intent !== "menu") {
@@ -50,6 +53,11 @@ export function ActionScreen() {
       hint: "Couvrir un nom — et vous lier à lui.",
     },
     {
+      id: "ally",
+      title: "S'allier",
+      hint: "Pour ce vote, cette voix copiera la vôtre.",
+    },
+    {
       id: "power",
       title: you.power,
       hint: "Forcer un membre à prendre position.",
@@ -61,7 +69,7 @@ export function ActionScreen() {
     <ScreenFrame>
       <TopMeta title="Actions" kicker={phase < 4 ? `${actionsLeft} restante${actionsLeft > 1 ? "s" : ""}` : "Séance close"} />
       <HowTo>
-        Chaque geste coûte une intervention. Deux par phase. Accuser blesse un lien. Protéger en crée un. Le pouvoir force quelqu'un à se déclarer — une seule fois par arc.
+        Deux actions par phase — plus une si vous payez {EXTRA_ACTION_COST} d'influence. Poster, accuser, protéger, allier (cette voix votera comme vous), ou votre pouvoir (une fois par arc).
       </HowTo>
       <ul className="space-y-3">
         {items.map((item) => {
@@ -83,6 +91,21 @@ export function ActionScreen() {
           );
         })}
       </ul>
+      {phase < 4 && !bought ? (
+        <button
+          type="button"
+          disabled={influence < EXTRA_ACTION_COST}
+          onClick={() => buyAction()}
+          className="mt-4 w-full rounded-xl bg-raised p-4 text-left hairline-ivory disabled:opacity-40"
+        >
+          <p className="font-serif text-xl text-ivory">Acheter une 3e action</p>
+          <p className="mt-1 text-sm text-gold">
+            {influence < EXTRA_ACTION_COST
+              ? `Il faut ${EXTRA_ACTION_COST} d'influence (${influence} maintenant).`
+              : `−${EXTRA_ACTION_COST} influence. Une intervention de plus.`}
+          </p>
+        </button>
+      ) : null}
       <div className="mt-8">
         <Button size="full" variant="ghost" onClick={() => go("table")}>
           Retour à la Table
@@ -126,14 +149,23 @@ function TargetPicker({ intent }: { intent: Exclude<ActionIntent, "menu" | "post
   const accuse = useGameStore((s) => s.accuse);
   const protect = useGameStore((s) => s.protect);
   const usePower = useGameStore((s) => s.usePower);
+  const ally = useGameStore((s) => s.ally);
   const targets = targetableNpcs(state);
+  const you = CHARACTERS[state.playerId];
 
   const title =
-    intent === "accuse" ? "Accuser" : intent === "protect" ? "Protéger" : "Droit de parole";
+    intent === "accuse"
+      ? "Accuser"
+      : intent === "protect"
+        ? "Protéger"
+        : intent === "ally"
+          ? "S'allier"
+          : you.power;
 
   const onPick = (id: NpcId) => {
     if (intent === "accuse") accuse(id);
     else if (intent === "protect") protect(id);
+    else if (intent === "ally") ally(id);
     else usePower(id);
   };
 
@@ -145,9 +177,11 @@ function TargetPicker({ intent }: { intent: Exclude<ActionIntent, "menu" | "post
           const ch = CHARACTERS[id];
           const protectedNow = state.protectedThisPhase.includes(id);
           const accusedNow = state.accusedThisPhase.includes(id);
+          const alliedNow = state.alliedThisPhase.includes(id);
           const blocked =
             (intent === "accuse" && (protectedNow || accusedNow)) ||
-            (intent === "protect" && protectedNow);
+            (intent === "protect" && protectedNow) ||
+            (intent === "ally" && alliedNow);
           return (
             <li key={id}>
               <button
@@ -163,7 +197,11 @@ function TargetPicker({ intent }: { intent: Exclude<ActionIntent, "menu" | "post
                 </div>
                 {blocked ? (
                   <span className="text-[0.65rem] uppercase tracking-[0.12em] text-subtle">
-                    {protectedNow && intent === "accuse" ? "Protégé" : "Déjà visé"}
+                    {intent === "ally" && alliedNow
+                      ? "Déjà allié"
+                      : protectedNow && intent === "accuse"
+                        ? "Protégé"
+                        : "Déjà visé"}
                   </span>
                 ) : (
                   <span className="text-[0.65rem] uppercase tracking-[0.12em] text-gold">Choisir</span>

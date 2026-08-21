@@ -28,9 +28,9 @@ export type NpcId = CharacterId;
 
 export type PostKind = "system" | "message" | "position" | "reaction";
 
-export type VoteChoice = "a" | "b";
+export type VoteChoice = "a" | "b" | "c";
 
-export type ActionIntent = "menu" | "post" | "accuse" | "protect" | "power";
+export type ActionIntent = "menu" | "post" | "accuse" | "protect" | "power" | "ally";
 
 export type Phase = 1 | 2 | 3 | 4;
 export type Arc = 1 | 2 | 3;
@@ -81,6 +81,8 @@ export interface GameData {
   npcStanding: Record<CharacterId, number>;
   protectedThisPhase: NpcId[];
   accusedThisPhase: NpcId[];
+  alliedThisPhase: NpcId[];
+  boughtActionThisPhase: boolean;
   flags: Record<string, boolean>;
   secretsUnlocked: string[];
   knownObjectives: NpcId[];
@@ -110,7 +112,8 @@ export function npcsOf(playerId: CharacterId): CharacterId[] {
   return CHARACTER_IDS.filter((id) => id !== playerId);
 }
 
-export const SAVE_VERSION = 4;
+export const SAVE_VERSION = 6;
 export const ACTIONS_PER_PHASE = 2;
+export const EXTRA_ACTION_COST = 12;
 export const VOTE_DURATION_MS = 16_000;
 export const INFLUENCE_MAX = 100;

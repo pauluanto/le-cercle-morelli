@@ -34,7 +34,7 @@ export function arcLabel(arc: Arc) {
 
 export const EXTRA_VOTES: Record<
   string,
-  { id: string; phase: 1 | 2 | 3; title: string; proposal: string; optionA: string; optionB: string }
+  { id: string; phase: 1 | 2 | 3; title: string; proposal: string; optionA: string; optionB: string; optionC?: string }
 > = {
   v4: {
     id: "v4",
@@ -68,9 +68,10 @@ export const EXTRA_VOTES: Record<
     phase: 1,
     title: "Comment payer le Mazoyeur ?",
     proposal:
-      "Il ne part pas sans paiement. Un siège au Cercle : il vote pour toujours. La terre promise : on le paie et on le renvoie.",
+      "Il ne part pas sans paiement. Un siège : il vote pour toujours. La terre : on le paie et on le renvoie. L'argent : Tiffany préfère, le Mazoyeur méprise un chèque.",
     optionA: "Lui donner un siège",
     optionB: "Lui céder la terre",
+    optionC: "Payer en argent",
   },
   v8: {
     id: "v8",
@@ -86,9 +87,10 @@ export const EXTRA_VOTES: Record<
     phase: 3,
     title: "Qui parle demain ?",
     proposal:
-      "Dernier vote. PA seul maître : une seule voix, la sienne. Un conseil : plusieurs têtes, personne n'est roi. C'est ici que chacun gagne ou perd.",
+      "Dernier vote. PA seul : une voix. Un conseil : plusieurs têtes. Ou vous : la Table dit votre nom. C'est ici que chacun gagne ou perd.",
     optionA: "PA, seul maître",
     optionB: "Un conseil (plusieurs)",
+    optionC: "Me nommer",
   },
 };
 
@@ -395,6 +397,28 @@ export const EXTRA_POSTS: {
     influence: 3,
     relations: { paul: 12, nano: 10, jannie: 6, sebastien: -6 },
     flags: ["sparedPaul"],
+  },
+  {
+    id: "p7-cash",
+    arc: 3,
+    phase: 1,
+    label: "Payer en argent",
+    hint: "Tiffany approuve. Le Mazoyeur non.",
+    text: "Un chèque. Pas une terre. Pas une chaise. Vous serez payé comme un créancier, pas installé comme un frère.",
+    influence: 2,
+    relations: { tiffany: 12, mazoyeur: -8, paul: 6, nano: -4 },
+    flags: ["offeredCash"],
+  },
+  {
+    id: "p9-self",
+    arc: 3,
+    phase: 3,
+    label: "Avancer votre nom",
+    hint: "Ni PA seul, ni un conseil anonyme. Vous.",
+    text: "Nommez-moi. Pas l'héritier par droit. Pas un comité. Un visage qui a tenu trois séances.",
+    influence: 5,
+    relations: { tiffany: 6, jannie: 4, paul: -8, sebastien: -6 },
+    flags: ["wantedSelf"],
   },
 ];
 
@@ -706,7 +730,7 @@ export const EXTRA_JOURNAL: Record<
   },
 };
 
-export const EXTRA_VOTE_JOURNAL: Record<string, Record<VoteChoice | "tie", { title: string; body: string }>> = {
+export const EXTRA_VOTE_JOURNAL: Record<string, Partial<Record<VoteChoice | "tie", { title: string; body: string }>>> = {
   v4: {
     a: {
       title: "Le nom lu",
@@ -762,6 +786,10 @@ export const EXTRA_VOTE_JOURNAL: Record<string, Record<VoteChoice | "tie", { tit
       title: "Prix en suspens",
       body: "Ni chaise ni terre. Le crédit, lui, n'attend pas un second tour.",
     },
+    c: {
+      title: "Payé en argent",
+      body: "Un chèque. Le Mazoyeur n'a ni terre ni chaise. Tiffany sourit. Le créancier, lui, n'oublie pas qu'on l'a traité en fournisseur.",
+    },
   },
   v8: {
     a: {
@@ -789,6 +817,10 @@ export const EXTRA_VOTE_JOURNAL: Record<string, Record<VoteChoice | "tie", { tit
     tie: {
       title: "Sans couronne",
       body: "La Table n'a pas nommé. Une maison sans tête n'est plus une maison : c'est une attente armée.",
+    },
+    c: {
+      title: "Un autre nom",
+      body: "Ce n'est pas l'héritier. Ce n'est pas un comité. La Table a nommé celui qui a parlé jusqu'au bout.",
     },
   },
 };
@@ -836,7 +868,7 @@ export function extraNpcChoice(
     if (id === "mazoyeur") return "a";
     if (id === "paul") return "b";
     if (id === "nano") return "b";
-    if (id === "tiffany") return f.offeredSeat || rel >= 16 ? "a" : "b";
+    if (id === "tiffany") return f.offeredCash ? "c" : f.offeredSeat || rel >= 16 ? "a" : "b";
     if (id === "jannie") return rel >= 18 ? "a" : "b";
     if (id === "marienoel") return "b";
     if (id === "sebastien") return "a";
@@ -856,8 +888,8 @@ export function extraNpcChoice(
     if (id === "paul") return "b";
     if (id === "sebastien") return "b";
     if (id === "nano") return inf >= 52 && rel >= 8 ? "a" : "b";
-    if (id === "tiffany") return f.wantedCrown || rel >= 16 ? "a" : "b";
-    if (id === "jannie") return f.wantedCouncil || !f.keptJannie ? "b" : rel >= 18 ? "a" : "b";
+    if (id === "jannie") return f.wantedSelf && rel >= 10 ? "c" : f.wantedCouncil || !f.keptJannie ? "b" : rel >= 18 ? "a" : "b";
+    if (id === "tiffany") return f.wantedSelf && rel >= 12 ? "c" : f.wantedCrown || rel >= 16 ? "a" : "b";
     if (id === "marienoel") return f.wantedTruth || inf >= 58 ? "a" : "b";
     if (id === "mazoyeur") return f.mazoyeurSeated || f.honoredDebt ? "a" : "b";
     if (id === "natale") return inf >= 40 || rel >= 10 ? "a" : "b";

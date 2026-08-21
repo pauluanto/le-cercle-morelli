@@ -31,7 +31,15 @@ export function FinaleScreen() {
       const def = VOTES[id];
       const rec = votes[id];
       const label =
-        rec?.result === "a" ? def.optionA : rec?.result === "b" ? def.optionB : rec?.result === "tie" ? "Partage" : "—";
+        rec?.result === "a"
+          ? def.optionA
+          : rec?.result === "b"
+            ? def.optionB
+            : rec?.result === "c"
+              ? (def.optionC ?? "Troisième voie")
+              : rec?.result === "tie"
+                ? "Partage"
+                : "—";
       return { id, title: def.title, label };
     });
 

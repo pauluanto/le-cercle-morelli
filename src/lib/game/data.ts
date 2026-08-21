@@ -126,6 +126,7 @@ export interface VoteDef {
   proposal: string;
   optionA: string;
   optionB: string;
+  optionC?: string;
 }
 
 export const VOTES: Record<string, VoteDef> = {
@@ -143,9 +144,10 @@ export const VOTES: Record<string, VoteDef> = {
     phase: 2,
     title: "Payer la dette ?",
     proposal:
-      "Paul a promis une terre et une voix au Cercle — pas un prêt d'argent. Honorer : on paie, le créancier est calmé. Renégocier : on garde la maison, on offense le Mazoyeur.",
+      "Paul a promis une terre et une voix — pas un prêt. Honorer : on paie. Renégocier : on offense. Reporter : on gagne du temps, le créancier s'agace.",
     optionA: "Honorer (payer)",
     optionB: "Renégocier",
+    optionC: "Reporter",
   },
   v3: {
     id: "v3",
@@ -341,6 +343,46 @@ export const POST_OPTIONS: PostOption[] = [
     text: "Jannie, reliez ce qui peut encore l'être. Je n'ai pas besoin de tous. J'ai besoin des justes.",
     influence: 2,
     relations: { jannie: 14, nano: 6, sebastien: -8 },
+  },
+  {
+    id: "p1-deal",
+    phase: 1,
+    label: "Proposer un marché privé",
+    hint: "Le Mazoyeur et Tiffany écoutent.",
+    text: "Pas de théâtre. Un marché, entre nous, avant le vote. Dites le prix. Je dirai si la maison peut le porter.",
+    influence: 3,
+    relations: { mazoyeur: 10, tiffany: 8, nano: -8, paul: -6 },
+    flags: ["offeredDeal"],
+  },
+  {
+    id: "p1-child",
+    phase: 1,
+    label: "Nommer Natale",
+    hint: "Jannie et NanÔ se tournent vers l'enfant.",
+    text: "Vous parlez de la maison comme s'il n'était pas là. Natale a une chaise. Je la nomme. Qu'on vote ensuite.",
+    influence: 2,
+    relations: { natale: 16, jannie: 10, nano: 8, paul: -6 },
+    flags: ["namedNatale"],
+  },
+  {
+    id: "p2-delay",
+    phase: 2,
+    label: "Gagner du temps",
+    hint: "Ni honneur ni affront. Tiffany calcule.",
+    text: "On ne paie pas une légende dans la nuit. Reporter. Chiffrer. Revenir à froid. Le Cercle qui se précipite se trompe.",
+    influence: 2,
+    relations: { tiffany: 10, paul: 6, mazoyeur: -10, nano: -8 },
+    flags: ["wantedDelay"],
+  },
+  {
+    id: "p3-self",
+    phase: 3,
+    label: "Avancer votre nom",
+    hint: "Ni PA ni Paul. Vous.",
+    text: "Pas l'héritier. Pas le Garant. Moi. Celui qui parle ce soir peut encore porter demain.",
+    influence: 4,
+    relations: { tiffany: 6, jannie: 4, paul: -8, sebastien: -4 },
+    flags: ["wantedSelf"],
   },
   ...EXTRA_POSTS,
 ];
@@ -600,7 +642,7 @@ export function voteJournal(
   result: VoteChoice | "tie",
 ): { title: string; body: string } {
   const extra = EXTRA_VOTE_JOURNAL[voteId];
-  if (extra) return extra[result];
+  if (extra?.[result]) return extra[result];
   if (voteId === "v1") {
     if (result === "a")
       return {
@@ -627,6 +669,11 @@ export function voteJournal(
       return {
         title: "La dette contestée",
         body: "Renégocier. Un affront calculé. Certains y voient de la prudence. D'autres, la fin d'une maison.",
+      };
+    if (result === "c")
+      return {
+        title: "La dette reportée",
+        body: "Ni honneur ni affront. Demain. Le Mazoyeur n'aime pas demain. La maison, elle, respire une nuit de plus.",
       };
     return {
       title: "Sans majorité",

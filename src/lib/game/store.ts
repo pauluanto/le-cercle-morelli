@@ -1,6 +1,7 @@
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 import {
+  CHARACTERS,
   INITIAL_STANDING,
   POST_OPTIONS,
   relationsFor,
@@ -27,6 +28,7 @@ import {
 } from "./engine";
 import {
   ACTIONS_PER_PHASE,
+  EXTRA_ACTION_COST,
   npcsOf,
   SAVE_VERSION,
   type ActionIntent,
@@ -55,6 +57,8 @@ const emptyData = (): GameData => ({
   npcStanding: { ...INITIAL_STANDING },
   protectedThisPhase: [],
   accusedThisPhase: [],
+  alliedThisPhase: [],
+  boughtActionThisPhase: false,
   flags: {},
   secretsUnlocked: ["s1"],
   knownObjectives: ["nano"],
@@ -79,6 +83,8 @@ interface GameActions {
   accuse: (target: NpcId) => boolean;
   protect: (target: NpcId) => boolean;
   usePower: (target: NpcId) => boolean;
+  ally: (target: NpcId) => boolean;
+  buyAction: () => boolean;
   openVote: () => void;
   revealNpcVote: (id: NpcId) => void;
   castVote: (choice: VoteChoice) => void;
@@ -272,6 +278,48 @@ export const useGameStore = create<GameStore>()(
         return true;
       },
 
+      ally: (target) => {
+        const prev = get();
+        if (prev.alliedThisPhase.includes(target)) return false;
+        const state = spendAction(prev);
+        if (!state) return false;
+        let seq = state.postSeq + 1;
+        const you = CHARACTERS[state.playerId];
+        const them = CHARACTERS[target];
+        const post = {
+          id: `p-${seq}`,
+          order: seq,
+          authorId: state.playerId,
+          kind: "position" as const,
+          text: `${you.name} s'allie à ${them.name} pour cette séance. Une voix, deux chaises.`,
+          phase: state.phase,
+          arc: state.arc,
+        };
+        set({
+          ...state,
+          alliedThisPhase: [...state.alliedThisPhase, target],
+          relations: applyRelations(state.relations, { [target]: 14 }),
+          posts: [post, ...state.posts],
+          postSeq: seq,
+          screen: "table",
+          actionIntent: "menu",
+        });
+        return true;
+      },
+
+      buyAction: () => {
+        const state = get();
+        if (state.boughtActionThisPhase) return false;
+        if (state.influence < EXTRA_ACTION_COST) return false;
+        if (state.phase === 4) return false;
+        set({
+          influence: clampInfluence(state.influence - EXTRA_ACTION_COST),
+          actionsLeft: state.actionsLeft + 1,
+          boughtActionThisPhase: true,
+        });
+        return true;
+      },
+
       openVote: () => {
         const state = get();
         const voteId = voteIdForPhase(state.arc, state.phase);
@@ -349,6 +397,8 @@ export const useGameStore = create<GameStore>()(
           powerUses: 1,
           protectedThisPhase: [],
           accusedThisPhase: [],
+          alliedThisPhase: [],
+          boughtActionThisPhase: false,
           currentVoteId: null,
           actionIntent: "menu",
           screen: "hub",
@@ -386,6 +436,8 @@ export const useGameStore = create<GameStore>()(
         npcStanding: state.npcStanding,
         protectedThisPhase: state.protectedThisPhase,
         accusedThisPhase: state.accusedThisPhase,
+        alliedThisPhase: state.alliedThisPhase,
+        boughtActionThisPhase: state.boughtActionThisPhase,
         flags: state.flags,
         secretsUnlocked: state.secretsUnlocked,
         knownObjectives: state.knownObjectives,
@@ -411,6 +463,8 @@ export const useGameStore = create<GameStore>()(
           })(),
           npcStanding: { ...INITIAL_STANDING, ...(p.npcStanding ?? {}) },
           knownObjectives: p.knownObjectives ?? ["nano"],
+          alliedThisPhase: p.alliedThisPhase ?? [],
+          boughtActionThisPhase: p.boughtActionThisPhase ?? false,
           phaseFeedSeeded: seeded,
         } as GameData;
       },
@@ -436,8 +490,16 @@ function resolveCurrentVote(
   const vote = state.votes[voteId];
   if (!vote || vote.resolved) return;
 
+  let npcChoices = { ...vote.npcChoices };
+  if (playerChoice) {
+    for (const id of state.alliedThisPhase) {
+      if (id in npcChoices) npcChoices[id] = playerChoice;
+    }
+  }
+
   const resolved: VoteRecord = {
     ...vote,
+    npcChoices,
     playerChoice,
     resolved: true,
     npcRevealed: Object.keys(vote.npcChoices) as NpcId[],
@@ -479,6 +541,8 @@ function resolveCurrentVote(
     actionsLeft: ACTIONS_PER_PHASE,
     protectedThisPhase: [],
     accusedThisPhase: [],
+    alliedThisPhase: [],
+    boughtActionThisPhase: false,
     currentVoteId: voteId,
     secretsUnlocked: unlockSecrets({ ...state, flags, votes: { ...state.votes, [voteId]: resolved } }),
     knownObjectives: discoverObjectives({ ...state, flags, votes: { ...state.votes, [voteId]: resolved } }),

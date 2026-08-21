@@ -86,9 +86,9 @@ export function computeNpcChoice(
   }
 
   if (voteId === "v2") {
-    if (id === "paul") return f.pressedPaul && rel < 0 ? "a" : "b";
+    if (id === "paul") return f.wantedDelay ? "c" : f.pressedPaul && rel < 0 ? "a" : "b";
     if (id === "nano") return "a";
-    if (id === "tiffany") return f.wantedHonor && rel >= 8 ? "a" : "b";
+    if (id === "tiffany") return f.wantedDelay ? "c" : f.wantedHonor && rel >= 8 ? "a" : "b";
     if (id === "sebastien") return "b";
     if (id === "marienoel") return "a";
     if (id === "jannie") return rel >= 18 || f.wantedHonor ? "a" : "b";
@@ -107,15 +107,19 @@ export function computeNpcChoice(
   return "b";
 }
 
-export function tallyVote(vote: VoteRecord): { a: number; b: number; result: VoteChoice | "tie" } {
+export function tallyVote(vote: VoteRecord): { a: number; b: number; c: number; result: VoteChoice | "tie" } {
   let a = vote.playerChoice === "a" ? 1 : 0;
   let b = vote.playerChoice === "b" ? 1 : 0;
+  let c = vote.playerChoice === "c" ? 1 : 0;
   for (const choice of Object.values(vote.npcChoices)) {
     if (choice === "a") a += 1;
     if (choice === "b") b += 1;
+    if (choice === "c") c += 1;
   }
-  const result: VoteChoice | "tie" = a === b ? "tie" : a > b ? "a" : "b";
-  return { a, b, result };
+  const max = Math.max(a, b, c);
+  const winners = (["a", "b", "c"] as VoteChoice[]).filter((k) => ({ a, b, c }[k] === max && max > 0));
+  const result: VoteChoice | "tie" = winners.length === 1 ? winners[0] : "tie";
+  return { a, b, c, result };
 }
 
 export function nextPosts(state: GameData, items: Omit<Post, "id" | "order">[]): Post[] {
@@ -492,6 +496,7 @@ export function applyVoteFlags(voteId: string, result: VoteChoice | "tie", flags
   if (voteId === "v2") {
     next.honoredDebt = result === "a";
     next.renegotiated = result === "b";
+    next.delayedDebt = result === "c";
   }
   if (voteId === "v3") {
     next.paLeads = result === "a";
@@ -512,6 +517,7 @@ export function applyVoteFlags(voteId: string, result: VoteChoice | "tie", flags
   if (voteId === "v7") {
     next.mazoyeurSeated = result === "a";
     next.cededLand = result === "b";
+    next.paidCash = result === "c";
   }
   if (voteId === "v8") {
     next.strippedPaul = result === "a";
@@ -520,6 +526,7 @@ export function applyVoteFlags(voteId: string, result: VoteChoice | "tie", flags
   if (voteId === "v9") {
     next.soleMaster = result === "a";
     next.councilRule = result === "b";
+    next.namedPlayer = result === "c";
   }
   return next;
 }
@@ -549,8 +556,11 @@ export function influenceAfterVote(
   if (voteId === "v7" && result === "a") delta += playerId === "mazoyeur" ? 10 : 0;
   if (voteId === "v8" && result === "a") delta += playerId === "paul" ? -10 : playerId === "pa" ? 5 : 2;
   if (voteId === "v8" && result === "b") delta += playerId === "paul" ? 8 : 0;
+  if (voteId === "v2" && result === "c") delta += playerId === "tiffany" ? 4 : -1;
+  if (voteId === "v7" && result === "c") delta += playerId === "tiffany" ? 8 : playerId === "mazoyeur" ? -6 : 2;
   if (voteId === "v9" && result === "a") delta += playerId === "pa" ? 10 : playerId === "sebastien" ? -6 : 2;
   if (voteId === "v9" && result === "b") delta += playerId === "jannie" || playerId === "nano" ? 6 : 2;
+  if (voteId === "v9" && result === "c") delta += 10;
 
   return clampInfluence(current + delta);
 }
@@ -585,15 +595,15 @@ export interface Ending {
 }
 
 export function objectiveMet(playerId: CharacterId, f: Record<string, boolean>, inf: number): boolean {
-  if (playerId === "pa") return Boolean(f.soleMaster || (f.paLeads && inf >= 55));
+  if (playerId === "pa") return Boolean(f.soleMaster || f.namedPlayer || (f.paLeads && inf >= 55));
   if (playerId === "paul") return Boolean((f.paulLeads || f.paulRemainsGarant) && !f.strippedPaul && !f.soleMaster);
   if (playerId === "nano") return Boolean(f.unityHeld && !f.splitTables && inf >= 40);
-  if (playerId === "tiffany") return Boolean((f.mazoyeurSeated || f.cededLand || f.councilRule) && inf >= 48);
-  if (playerId === "sebastien") return Boolean(!f.soleMaster && (f.splitTables || f.paulLeads || f.councilRule) && inf >= 42);
+  if (playerId === "tiffany") return Boolean((f.mazoyeurSeated || f.cededLand || f.paidCash || f.councilRule || f.namedPlayer) && inf >= 48);
+  if (playerId === "sebastien") return Boolean(f.namedPlayer || (!f.soleMaster && (f.splitTables || f.paulLeads || f.councilRule) && inf >= 42));
   if (playerId === "marienoel") return Boolean(f.exposedSebastien || f.wantedTruth) && inf >= 36;
   if (playerId === "jannie") return Boolean(f.keptJannie && !f.jannieOut && inf >= 40);
-  if (playerId === "natale") return Boolean(inf >= 44 && (f.councilRule || f.paLeads || f.unityHeld));
-  return Boolean(f.honoredDebt || f.mazoyeurSeated || f.cededLand);
+  if (playerId === "natale") return Boolean(inf >= 44 && (f.councilRule || f.paLeads || f.unityHeld || f.namedNatale || f.namedPlayer));
+  return Boolean(f.honoredDebt || f.mazoyeurSeated || f.cededLand || f.paidCash);
 }
 
 export function getEnding(s: Pick<GameData, "influence" | "flags" | "arc" | "playerId">): Ending {
