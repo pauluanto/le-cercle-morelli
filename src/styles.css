@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #0a0a0b;
+  --color-panel: #12110f;
+  --color-raised: #1a1814;
+  --color-ivory: #f0ebe3;
+  --color-muted: #9a9388;
+  --color-subtle: #6f6960;
+  --color-gold: #c4a574;
+  --color-gold-dim: #8a7354;
+  --color-danger: #b56a5a;
+  --color-line: color-mix(in oklab, #c4a574 32%, transparent);
+  --color-border: color-mix(in oklab, #f0ebe3 12%, transparent);
+
+  --font-sans: "Outfit", "Segoe UI", system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", "Palatino Linotype", Palatino, serif;
+
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html,
+  body,
+  #app {
+    min-height: 100dvh;
+    background: var(--color-canvas);
+    color: var(--color-ivory);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ivory);
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+    font-family: var(--font-serif);
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+@layer utilities {
+  .font-serif {
+    font-family: var(--font-serif);
+  }
+
+  .hairline {
+    box-shadow: 0 0 0 1px color-mix(in oklab, var(--color-gold) 28%, transparent);
+  }
+
+  .hairline-ivory {
+    box-shadow: 0 0 0 1px color-mix(in oklab, var(--color-ivory) 12%, transparent);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes grain {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(-2%, -1%);
+  }
+}
+
+.anim-rise {
+  animation: rise 420ms var(--ease-out-soft) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-rise {
+    animation: none;
+  }
+}
