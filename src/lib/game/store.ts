@@ -123,7 +123,7 @@ export const useGameStore = create<GameStore>()(
         set({ screen });
       },
 
-      enterCircle: () => set({ screen: "rules" }),
+      enterCircle: () => set({ screen: "character" }),
 
       chooseCharacter: (id) => set({ playerId: id }),
 
@@ -141,7 +141,7 @@ export const useGameStore = create<GameStore>()(
           secretsUnlocked: unlockSecrets({ ...state, started: true }),
         };
         const seeded = seedPhase(started, 1);
-        set({ ...started, ...seeded, screen: "briefing" });
+        set({ ...started, ...seeded, screen: "table" });
       },
 
       resume: () => {

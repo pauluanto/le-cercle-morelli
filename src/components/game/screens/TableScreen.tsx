@@ -1,5 +1,5 @@
 import { Gavel, MessageSquare } from "lucide-react";
-import { KindLabel, HowTo, Portrait, ScreenFrame, StickyDock, TopMeta } from "@/components/game/chrome";
+import { HowTo, MissionBar, Portrait, ScreenFrame, StickyDock, TopMeta } from "@/components/game/chrome";
 import { situation } from "@/lib/game/briefing";
 import { Button } from "@/components/ui/button";
 import { CHARACTERS } from "@/lib/game/data";
@@ -23,24 +23,22 @@ export function TableScreen() {
   const votePending = phase < 4 && (!vote || !vote.resolved);
   const feed = [...posts]
     .filter((p) => (p.arc ?? 1) === arc)
-    .sort((a, b) => b.order - a.order);
+    .sort((a, b) => a.order - b.order);
   const campaignDone = isCampaignOver({ arc, phase });
   const sit = situation(arc, phase);
 
   return (
     <ScreenFrame>
-      <TopMeta title="Les messages" kicker={phaseTitle(arc, phase)} />
-
+      <TopMeta title="La conversation" kicker={phaseTitle(arc, phase)} />
+      <MissionBar />
       <HowTo>
         {actionsLeft > 0 && phase < 4
-          ? `Maintenant : lisez, puis tapez AGIR en bas à gauche (encore ${actionsLeft}). Ensuite VOTER, à droite.`
+          ? "Lisez comme des SMS. Puis le bouton or : VOTER. Parler n'est pas obligatoire."
           : phase < 4
-            ? "Vous avez assez parlé. Tapez VOTER en bas à droite. Choisissez une option."
-            : "Cette séance est finie. Ouvrez le bilan."}
+            ? "Tapez VOTER. Choisissez une option. C'est tout."
+            : "Séance finie."}
       </HowTo>
-      {phase < 4 ? (
-        <p className="mb-4 text-sm leading-relaxed text-muted">{sit.what}</p>
-      ) : null}
+      {phase < 4 ? <p className="mb-4 text-sm text-muted">{sit.what}</p> : null}
 
       <ol className="flex flex-col gap-3">
         {feed.map((post, i) => (
@@ -52,26 +50,22 @@ export function TableScreen() {
 
       {phase < 4 ? (
         <StickyDock>
-          <div className="grid grid-cols-2 gap-2">
+          <div className="flex flex-col gap-2">
+            {votePending ? (
+              <Button size="full" variant="gold" onClick={openVote}>
+                <Gavel className="size-4" strokeWidth={1.5} />
+                Voter maintenant
+              </Button>
+            ) : null}
             <Button
               size="full"
-              variant="outline"
+              variant={votePending ? "outline" : "gold"}
               disabled={actionsLeft <= 0}
               onClick={() => setActionIntent("menu")}
             >
               <MessageSquare className="size-4" strokeWidth={1.5} />
-              Agir
+              Parler (optionnel)
             </Button>
-            {votePending ? (
-              <Button size="full" variant="gold" onClick={openVote}>
-                <Gavel className="size-4" strokeWidth={1.5} />
-                Voter
-              </Button>
-            ) : (
-              <Button size="full" variant="outline" onClick={() => go("hub")}>
-                Cercle
-              </Button>
-            )}
           </div>
         </StickyDock>
       ) : (
@@ -88,9 +82,8 @@ export function TableScreen() {
 function FeedPost({ post }: { post: Post }) {
   if (post.kind === "system" || post.authorId === "system") {
     return (
-      <div className="px-3 py-4 text-center">
-        <p className="text-[0.65rem] uppercase tracking-[0.18em] text-gold">Séance</p>
-        <p className="mt-2 text-sm leading-relaxed text-muted">{post.text}</p>
+      <div className="px-2 py-3 text-center">
+        <p className="text-sm leading-relaxed text-gold">{post.text}</p>
       </div>
     );
   }
@@ -98,22 +91,18 @@ function FeedPost({ post }: { post: Post }) {
   const playerId = useGameStore((s) => s.playerId);
   const isYou = post.authorId === playerId;
   return (
-    <article
-      className={cn(
-        "rounded-xl bg-panel p-4",
-        isYou ? "hairline" : "hairline-ivory",
-      )}
-    >
-      <div className="flex items-start gap-3">
-        <Portrait id={post.authorId} />
-        <div className="min-w-0 flex-1">
-          <div className="flex items-baseline justify-between gap-2">
-            <p className="truncate font-serif text-lg leading-none text-ivory">{author.name}</p>
-            <KindLabel kind={post.kind} />
-          </div>
-          <p className="mt-1 text-[0.7rem] uppercase tracking-[0.14em] text-subtle">{author.role}</p>
-          <p className="mt-3 text-sm leading-relaxed text-muted">{post.text}</p>
-        </div>
+    <article className={cn("flex gap-2", isYou ? "flex-row-reverse" : "flex-row")}>
+      <Portrait id={post.authorId} size="sm" />
+      <div
+        className={cn(
+          "max-w-[80%] rounded-2xl px-3.5 py-2.5",
+          isYou ? "bg-panel hairline" : "bg-raised hairline-ivory",
+        )}
+      >
+        <p className={cn("text-[0.7rem] font-medium", isYou ? "text-gold" : "text-muted")}>
+          {isYou ? "Vous" : author.name}
+        </p>
+        <p className="mt-1 text-[0.95rem] leading-snug text-ivory">{post.text}</p>
       </div>
     </article>
   );
