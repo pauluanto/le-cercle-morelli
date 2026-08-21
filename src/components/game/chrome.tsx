@@ -133,22 +133,8 @@ export function Portrait({
 export function HowTo({ children }: { children: ReactNode }) {
   return (
     <div className="mb-5 rounded-xl bg-panel px-4 py-3.5 hairline">
-      <p className="mb-1.5 text-[0.65rem] uppercase tracking-[0.2em] text-gold">À faire</p>
+      <p className="mb-1.5 text-[0.65rem] uppercase tracking-[0.2em] text-gold">Consigne</p>
       <p className="text-sm leading-relaxed text-ivory">{children}</p>
-    </div>
-  );
-}
-
-export function MissionBar() {
-  const playerId = useGameStore((s) => s.playerId);
-  const you = CHARACTERS[playerId];
-  return (
-    <div className="mb-4 flex items-center gap-3 rounded-xl bg-raised px-3 py-2.5 hairline">
-      <Portrait id={playerId} size="sm" />
-      <div className="min-w-0">
-        <p className="font-serif text-lg leading-none text-ivory">Vous : {you.name}</p>
-        <p className="mt-1 truncate text-xs text-gold">Gagner = {you.objective}</p>
-      </div>
     </div>
   );
 }
@@ -234,10 +220,10 @@ export function StickyDock({
 }
 
 const NAV: { id: ScreenId; label: string; icon: typeof Landmark }[] = [
-  { id: "table", label: "Messages", icon: Landmark },
-  { id: "hub", label: "Moi", icon: Scale },
-  { id: "journal", label: "Histoire", icon: BookOpen },
-  { id: "secrets", label: "Infos", icon: Lock },
+  { id: "table", label: "Table", icon: Landmark },
+  { id: "hub", label: "Cercle", icon: Scale },
+  { id: "journal", label: "Journal", icon: BookOpen },
+  { id: "secrets", label: "Secrets", icon: Lock },
 ];
 
 export function BottomNav() {

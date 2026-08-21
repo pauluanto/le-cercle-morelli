@@ -20,11 +20,12 @@ export function CharacterScreen() {
 
   return (
     <ScreenFrame nav={false}>
-      <p className="text-sm uppercase tracking-[0.22em] text-gold">Touchez votre photo</p>
-      <h1 className="mt-1 font-serif text-4xl font-medium leading-tight">C'est qui, vous ?</h1>
-      <p className="mt-3 text-lg leading-snug text-ivory">
-        Une photo = vous jouez cette personne. Lisez « Pour gagner », puis le bouton en bas.
-      </p>
+      <p className="text-[0.65rem] uppercase tracking-[0.22em] text-gold">Votre place</p>
+      <h1 className="mt-1 font-serif text-3xl font-medium leading-tight">Choisissez</h1>
+      <p className="mt-1 text-sm text-muted">Neuf visages. Une Table.</p>
+      <HowTo>
+        Touchez un visage. Lisez son objectif secret. Puis entrez. Vous jouerez toute la campagne dans sa peau — ses alliés, ses dettes, sa voix.
+      </HowTo>
 
       <ul className="grid grid-cols-3 gap-2">
         {CHARACTER_IDS.map((id) => {
@@ -59,14 +60,14 @@ export function CharacterScreen() {
           </div>
         </div>
         <p className="mt-3 text-sm leading-relaxed text-muted">{ch.blurb}</p>
-        <p className="mt-4 text-[0.65rem] uppercase tracking-[0.2em] text-gold">Pour gagner</p>
+        <p className="mt-4 text-[0.65rem] uppercase tracking-[0.2em] text-gold">Objectif</p>
         <p className="mt-1 font-serif text-xl leading-tight text-ivory">{ch.objective}</p>
-        <p className="mt-2 text-sm leading-relaxed text-ivory">Autrement dit : {ch.winHow}</p>
+        <p className="mt-2 text-sm leading-relaxed text-muted">Vous gagnez si {ch.winHow.charAt(0).toLowerCase() + ch.winHow.slice(1)}</p>
       </article>
 
       <StickyDock nav={false}>
         <Button size="full" onClick={acceptRole}>
-          Je joue {ch.name}
+          Entrer comme {ch.name}
         </Button>
       </StickyDock>
     </ScreenFrame>

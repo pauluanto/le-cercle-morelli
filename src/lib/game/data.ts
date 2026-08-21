@@ -401,42 +401,42 @@ export function getPhasePosts(arc: Arc, phase: Phase, flags: Record<string, bool
       {
         authorId: "system",
         kind: "system",
-        text: "Un homme est à la porte : le Mazoyeur. Il dit que Paul lui doit une terre depuis 1998.",
+        text: "La Table est ouverte. Une lettre de Le Mazoyeur a été déposée — cachet noir, sans formule de politesse.",
       },
       {
         authorId: "paul",
         kind: "position",
-        text: "On ne le fait pas entrer.",
+        text: "On ne reçoit pas un étranger à cette Table. Point. Nous avons déjà trop parlé aux murs.",
       },
       {
         authorId: "nano",
         kind: "message",
-        text: "Si on l'écoute, on n'a rien à se reprocher.",
+        text: "Un silence trop long devient une faute. Écoutons. L'honneur n'a jamais craint une voix de trop.",
       },
       {
         authorId: "tiffany",
         kind: "message",
-        text: "Je veux juste savoir combien ça coûte.",
-      },
-      {
-        authorId: "marienoel",
-        kind: "message",
-        text: "J'ai le papier. 1998. Paul a signé.",
+        text: "Si c'est une affaire d'argent, je veux les chiffres avant les discours. Les serments ne paient pas les toits.",
       },
       {
         authorId: "sebastien",
         kind: "position",
-        text: "Méfiez-vous de PA. L'héritier a trop à gagner.",
+        text: "PA a trop à gagner d'un scandale. Surveillez-le. L'héritier qui ouvre la porte n'est jamais innocent.",
+      },
+      {
+        authorId: "marienoel",
+        kind: "message",
+        text: "J'ai retrouvé une mention dans les archives. 1998. Une promesse. Pas un prêt. Je peux la lire, si la Table le permet.",
       },
       {
         authorId: "jannie",
         kind: "message",
-        text: "Pas de guerre ce soir. Écoutons.",
+        text: "Personne n'a intérêt à une guerre ouverte. Pas ce soir. Tenez vos accusations pour la fin, pas pour l'entrée.",
       },
       {
         authorId: "natale",
         kind: "message",
-        text: "Et moi ? J'ai une chaise, oui ou non ?",
+        text: "Je suis là. Vous parlez de la maison. Ma chaise aussi.",
       },
     ];
   }
@@ -447,12 +447,12 @@ export function getPhasePosts(arc: Arc, phase: Phase, flags: Record<string, bool
         {
           authorId: "system",
           kind: "system",
-          text: "Le Mazoyeur entre.",
+          text: "Le Mazoyeur s'assoit. Il ne retire pas ses gants. La lettre est déjà au centre.",
         },
         {
           authorId: "mazoyeur",
           kind: "position",
-          text: "En 1998, votre maison allait couler. On l'a sauvée. Paul a promis une terre et une voix. Je viens chercher.",
+          text: "En 1998, votre maison allait sombrer. Nous l'avons tenue. En échange : une terre, et une voix au Cercle. Vous avez signé. Je suis venu chercher ce qui est dû.",
         },
         {
           authorId: "paul",

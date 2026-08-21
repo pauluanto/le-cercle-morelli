@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Portrait, ScreenFrame, StickyDock, TopMeta, HowTo, MissionBar } from "@/components/game/chrome";
+import { Portrait, ScreenFrame, StickyDock, TopMeta, HowTo } from "@/components/game/chrome";
 import { Button } from "@/components/ui/button";
 import { CHARACTERS, VOTES } from "@/lib/game/data";
 import { tallyVote, voteIdForPhase } from "@/lib/game/engine";
@@ -53,6 +53,11 @@ export function VoteScreen() {
     });
   }, [now, vote, voters, revealNpcVote]);
 
+  useEffect(() => {
+    if (!vote || vote.resolved) return;
+    if (remaining <= 0 && !vote.playerChoice) abstain();
+  }, [remaining, vote, abstain]);
+
   if (!def) {
     return (
       <ScreenFrame>
@@ -93,10 +98,9 @@ export function VoteScreen() {
 
   return (
     <ScreenFrame>
-      <TopMeta title={def.title} kicker="Vote" />
-      <MissionBar />
+      <TopMeta title={def.title} kicker="Vote en cours" />
       <HowTo>
-        Touchez UNE des options en bas. C'est votre vote. Les autres votent aussi. Le plus de voix gagne.
+        Lisez l'enjeu. {def.optionC ? "Trois" : "Deux"} options, en bas. La majorité l'emporte. Une alliance copie votre voix.
       </HowTo>
       <p className="text-sm leading-relaxed text-muted">{def.proposal}</p>
 

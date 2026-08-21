@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Portrait, ScreenFrame } from "@/components/game/chrome";
+import { arcLabel } from "@/lib/game/campaign";
 import { isCampaignOver } from "@/lib/game/engine";
 import { useGameStore } from "@/lib/game/store";
 import { CHARACTER_IDS } from "@/lib/game/types";
@@ -15,42 +16,43 @@ export function HomeScreen() {
 
   return (
     <ScreenFrame nav={false} className="items-center text-center">
-      <div className="flex flex-1 flex-col items-center justify-center gap-8 py-10">
-        <div className="flex items-center justify-center -space-x-3">
+      <div className="flex flex-1 flex-col items-center justify-center gap-7 py-8">
+        <div className="anim-rise flex items-center justify-center -space-x-3">
           {CHARACTER_IDS.map((id) => (
             <Portrait key={id} id={id} size="sm" />
           ))}
         </div>
-        <div className="space-y-4">
-          <p className="text-sm uppercase tracking-[0.28em] text-gold">Un jeu</p>
-          <h1 className="font-serif text-5xl font-medium leading-[0.95] text-ivory">
+        <div className="anim-rise space-y-3" style={{ animationDelay: "80ms" }}>
+          <p className="text-[0.7rem] uppercase tracking-[0.28em] text-gold">Conseil de famille</p>
+          <h1 className="font-serif text-[2.6rem] font-medium leading-[0.95] text-ivory sm:text-5xl">
             Le Cercle
             <br />
             Morelli
           </h1>
-          <p className="mx-auto max-w-[18rem] text-lg leading-snug text-ivory">
-            Vous êtes un membre de la famille.
-            <br />
-            Vous lisez. Vous votez. Vous gagnez — ou pas.
+          <p className="mx-auto max-w-[22rem] text-sm leading-relaxed text-muted">
+            En 1998, Paul a promis une terre et une voix au Mazoyeur. Ce soir, le créancier revient. Choisissez qui vous êtes. Neuf votes. L'influence décide.
           </p>
         </div>
-        <div className="flex w-full max-w-xs flex-col gap-3">
+        <div className="anim-rise flex w-full max-w-xs flex-col gap-3" style={{ animationDelay: "160ms" }}>
           {started ? (
             <>
               <Button size="full" onClick={resume}>
-                {done ? "Voir le bilan" : "Continuer"}
+                {done ? "Voir le bilan" : phase === 4 ? "Continuer la campagne" : "Reprendre"}
               </Button>
               <Button size="full" variant="gold" onClick={newGame}>
-                Recommencer
+                Nouvelle partie
               </Button>
             </>
           ) : (
             <Button size="full" onClick={enterCircle}>
-              Jouer
+              Entrer dans le Cercle
             </Button>
           )}
         </div>
       </div>
+      <p className="pb-2 text-center text-[0.65rem] uppercase tracking-[0.2em] text-subtle">
+        {started ? arcLabel(arc) : "Une campagne en trois arcs"}
+      </p>
     </ScreenFrame>
   );
 }

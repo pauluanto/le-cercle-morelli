@@ -123,7 +123,7 @@ export const useGameStore = create<GameStore>()(
         set({ screen });
       },
 
-      enterCircle: () => set({ screen: "character" }),
+      enterCircle: () => set({ screen: "rules" }),
 
       chooseCharacter: (id) => set({ playerId: id }),
 
@@ -141,7 +141,7 @@ export const useGameStore = create<GameStore>()(
           secretsUnlocked: unlockSecrets({ ...state, started: true }),
         };
         const seeded = seedPhase(started, 1);
-        set({ ...started, ...seeded, screen: "table" });
+        set({ ...started, ...seeded, screen: "briefing" });
       },
 
       resume: () => {
@@ -327,7 +327,7 @@ export const useGameStore = create<GameStore>()(
         const existing = state.votes[voteId];
         if (existing?.resolved) return;
         if (existing && !existing.resolved) {
-          set({ currentVoteId: voteId, screen: "table" });
+          set({ screen: "vote", currentVoteId: voteId });
           return;
         }
         const voters = eligibleVoters(state.flags, voteId, state.playerId);
@@ -348,7 +348,7 @@ export const useGameStore = create<GameStore>()(
         set({
           votes: { ...state.votes, [voteId]: record },
           currentVoteId: voteId,
-          screen: "table",
+          screen: "vote",
         });
       },
 
@@ -548,7 +548,7 @@ function resolveCurrentVote(
     knownObjectives: discoverObjectives({ ...state, flags, votes: { ...state.votes, [voteId]: resolved } }),
   };
 
-  set({ ...next, screen: "table" });
+  set({ ...next, screen: "vote" });
 }
 
 export function targetableNpcs(state: GameData): NpcId[] {

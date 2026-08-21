@@ -115,5 +115,5 @@ export function npcsOf(playerId: CharacterId): CharacterId[] {
 export const SAVE_VERSION = 6;
 export const ACTIONS_PER_PHASE = 2;
 export const EXTRA_ACTION_COST = 12;
-export const VOTE_DURATION_MS = 120_000;
+export const VOTE_DURATION_MS = 16_000;
 export const INFLUENCE_MAX = 100;

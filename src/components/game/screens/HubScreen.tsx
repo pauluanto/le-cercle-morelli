@@ -113,8 +113,9 @@ export function HubScreen() {
 
       {votePending ? (
         <StickyDock>
-          <Button size="full" variant="gold" onClick={() => go("table")}>
-            Revenir à la question
+          <Button size="full" variant="gold" onClick={openVote}>
+            <Gavel className="size-4" strokeWidth={1.5} />
+            Ouvrir le vote
           </Button>
         </StickyDock>
       ) : null}
