@@ -1,28 +1,27 @@
 import { Button } from "@/components/ui/button";
 import { ScreenFrame, StickyDock } from "@/components/game/chrome";
-import { STORY } from "@/lib/game/briefing";
 import { useGameStore } from "@/lib/game/store";
 
 const STEPS = [
   {
     n: "1",
     title: "Choisissez qui vous êtes",
-    body: "Un visage, un objectif. Les autres jouent chacun pour soi. Vous gagnez selon VOTRE mission, pas celle de l'héritier.",
+    body: "Touchez une photo. Lisez « Pour gagner ». C'est votre seul but. Pas celui du voisin.",
   },
   {
     n: "2",
-    title: "Lisez, puis parlez deux fois",
-    body: "À la Table, chacun parle. Vous avez 2 actions par phase : poster, accuser, protéger, ou votre pouvoir.",
+    title: "Lisez les messages",
+    body: "Comme une conversation. Chaque personne dit ce qu'elle veut. Vous n'avez rien à taper au clavier.",
   },
   {
     n: "3",
-    title: "Votez",
-    body: "Deux options. La majorité l'emporte. Si votre camp gagne, votre influence monte. Sinon, elle baisse.",
+    title: "Tapez AGIR, deux fois",
+    body: "Bouton en bas à gauche. Vous parlez, vous accusez, vous protégez, ou vous vous alliez. Puis c'est tout.",
   },
   {
     n: "4",
-    title: "Tenez jusqu'au bout",
-    body: "3 arcs, 9 votes. L'influence va de 0 (ignoré) à 100 (la Table est à vous). À la fin, le jeu dit si VOUS avez gagné.",
+    title: "Tapez VOTER",
+    body: "Bouton en bas à droite. Deux ou trois choix. Vous en prenez un. La famille vote aussi. Le plus de voix gagne.",
   },
 ];
 
@@ -32,12 +31,13 @@ export function RulesScreen() {
 
   return (
     <ScreenFrame nav={false}>
-      <p className="text-[0.65rem] uppercase tracking-[0.22em] text-gold">L'histoire</p>
-      <h1 className="mt-1 font-serif text-4xl font-medium leading-tight">Comment jouer</h1>
-      <p className="mt-4 text-sm leading-relaxed text-ivory">{STORY.fact}</p>
-      <p className="mt-3 text-sm leading-relaxed text-muted">{STORY.tonight}</p>
+      <p className="text-[0.65rem] uppercase tracking-[0.22em] text-gold">Mode d'emploi</p>
+      <h1 className="mt-1 font-serif text-4xl font-medium leading-tight">Quatre gestes</h1>
+      <p className="mt-3 text-sm leading-relaxed text-ivory">
+        C'est un jeu. Pas un site. Vous n'avez rien à écrire. Seulement à toucher.
+      </p>
 
-      <ol className="mt-8 space-y-4">
+      <ol className="mt-6 space-y-3">
         {STEPS.map((step) => (
           <li key={step.n} className="flex gap-4 rounded-xl bg-panel p-4 hairline-ivory">
             <span className="font-serif text-3xl leading-none text-gold">{step.n}</span>
@@ -49,9 +49,13 @@ export function RulesScreen() {
         ))}
       </ol>
 
+      <p className="mt-6 text-sm leading-relaxed text-muted">
+        L'histoire : il y a une vieille dette. La famille doit décider. Vous, vous jouez pour votre propre victoire.
+      </p>
+
       <StickyDock nav={false}>
         <Button size="full" onClick={() => go(started ? "hub" : "character")}>
-          {started ? "Retour au Cercle" : "Choisir mon visage"}
+          {started ? "Retour" : "Suivant — qui je suis"}
         </Button>
       </StickyDock>
     </ScreenFrame>

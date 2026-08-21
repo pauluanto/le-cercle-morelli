@@ -29,11 +29,18 @@ export function TableScreen() {
 
   return (
     <ScreenFrame>
-      <TopMeta title="Table de Famille" kicker={phaseTitle(arc, phase)} />
+      <TopMeta title="Les messages" kicker={phaseTitle(arc, phase)} />
 
       <HowTo>
-        {sit.what} {sit.doNow} {actionsLeft > 0 && phase < 4 ? `Il vous reste ${actionsLeft} action${actionsLeft > 1 ? "s" : ""}.` : phase < 4 ? "Plus d'actions : votez." : ""}
+        {actionsLeft > 0 && phase < 4
+          ? `Maintenant : lisez, puis tapez AGIR en bas à gauche (encore ${actionsLeft}). Ensuite VOTER, à droite.`
+          : phase < 4
+            ? "Vous avez assez parlé. Tapez VOTER en bas à droite. Choisissez une option."
+            : "Cette séance est finie. Ouvrez le bilan."}
       </HowTo>
+      {phase < 4 ? (
+        <p className="mb-4 text-sm leading-relaxed text-muted">{sit.what}</p>
+      ) : null}
 
       <ol className="flex flex-col gap-3">
         {feed.map((post, i) => (

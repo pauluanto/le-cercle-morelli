@@ -220,10 +220,10 @@ export function StickyDock({
 }
 
 const NAV: { id: ScreenId; label: string; icon: typeof Landmark }[] = [
-  { id: "table", label: "Table", icon: Landmark },
-  { id: "hub", label: "Cercle", icon: Scale },
-  { id: "journal", label: "Journal", icon: BookOpen },
-  { id: "secrets", label: "Secrets", icon: Lock },
+  { id: "table", label: "Messages", icon: Landmark },
+  { id: "hub", label: "Moi", icon: Scale },
+  { id: "journal", label: "Histoire", icon: BookOpen },
+  { id: "secrets", label: "Infos", icon: Lock },
 ];
 
 export function BottomNav() {

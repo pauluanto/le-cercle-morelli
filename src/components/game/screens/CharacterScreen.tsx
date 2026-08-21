@@ -20,11 +20,10 @@ export function CharacterScreen() {
 
   return (
     <ScreenFrame nav={false}>
-      <p className="text-[0.65rem] uppercase tracking-[0.22em] text-gold">Votre place</p>
-      <h1 className="mt-1 font-serif text-3xl font-medium leading-tight">Choisissez</h1>
-      <p className="mt-1 text-sm text-muted">Neuf visages. Une Table.</p>
+      <p className="text-[0.65rem] uppercase tracking-[0.22em] text-gold">Étape 1</p>
+      <h1 className="mt-1 font-serif text-3xl font-medium leading-tight">Qui êtes-vous ?</h1>
       <HowTo>
-        Touchez un visage. Lisez son objectif secret. Puis entrez. Vous jouerez toute la campagne dans sa peau — ses alliés, ses dettes, sa voix.
+        Touchez une photo — c'est vous qui jouez, pas un album. En dessous : ce que VOUS devez faire pour gagner.
       </HowTo>
 
       <ul className="grid grid-cols-3 gap-2">
@@ -60,14 +59,14 @@ export function CharacterScreen() {
           </div>
         </div>
         <p className="mt-3 text-sm leading-relaxed text-muted">{ch.blurb}</p>
-        <p className="mt-4 text-[0.65rem] uppercase tracking-[0.2em] text-gold">Objectif</p>
+        <p className="mt-4 text-[0.65rem] uppercase tracking-[0.2em] text-gold">Pour gagner</p>
         <p className="mt-1 font-serif text-xl leading-tight text-ivory">{ch.objective}</p>
-        <p className="mt-2 text-sm leading-relaxed text-muted">Vous gagnez si {ch.winHow.charAt(0).toLowerCase() + ch.winHow.slice(1)}</p>
+        <p className="mt-2 text-sm leading-relaxed text-ivory">Autrement dit : {ch.winHow}</p>
       </article>
 
       <StickyDock nav={false}>
         <Button size="full" onClick={acceptRole}>
-          Entrer comme {ch.name}
+          Je joue {ch.name}
         </Button>
       </StickyDock>
     </ScreenFrame>
