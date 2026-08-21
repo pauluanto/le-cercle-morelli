@@ -327,7 +327,7 @@ export const useGameStore = create<GameStore>()(
         const existing = state.votes[voteId];
         if (existing?.resolved) return;
         if (existing && !existing.resolved) {
-          set({ screen: "vote", currentVoteId: voteId });
+          set({ currentVoteId: voteId, screen: "table" });
           return;
         }
         const voters = eligibleVoters(state.flags, voteId, state.playerId);
@@ -348,7 +348,7 @@ export const useGameStore = create<GameStore>()(
         set({
           votes: { ...state.votes, [voteId]: record },
           currentVoteId: voteId,
-          screen: "vote",
+          screen: "table",
         });
       },
 
@@ -548,7 +548,7 @@ function resolveCurrentVote(
     knownObjectives: discoverObjectives({ ...state, flags, votes: { ...state.votes, [voteId]: resolved } }),
   };
 
-  set({ ...next, screen: "vote" });
+  set({ ...next, screen: "table" });
 }
 
 export function targetableNpcs(state: GameData): NpcId[] {

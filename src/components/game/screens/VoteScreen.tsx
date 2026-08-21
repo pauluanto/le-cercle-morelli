@@ -53,11 +53,6 @@ export function VoteScreen() {
     });
   }, [now, vote, voters, revealNpcVote]);
 
-  useEffect(() => {
-    if (!vote || vote.resolved) return;
-    if (remaining <= 0 && !vote.playerChoice) abstain();
-  }, [remaining, vote, abstain]);
-
   if (!def) {
     return (
       <ScreenFrame>

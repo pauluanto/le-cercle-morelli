@@ -20,11 +20,11 @@ export function CharacterScreen() {
 
   return (
     <ScreenFrame nav={false}>
-      <p className="text-[0.65rem] uppercase tracking-[0.22em] text-gold">Étape 1</p>
-      <h1 className="mt-1 font-serif text-3xl font-medium leading-tight">Qui êtes-vous ?</h1>
-      <HowTo>
-        Touchez une photo — c'est vous qui jouez, pas un album. En dessous : ce que VOUS devez faire pour gagner.
-      </HowTo>
+      <p className="text-sm uppercase tracking-[0.22em] text-gold">Touchez votre photo</p>
+      <h1 className="mt-1 font-serif text-4xl font-medium leading-tight">C'est qui, vous ?</h1>
+      <p className="mt-3 text-lg leading-snug text-ivory">
+        Une photo = vous jouez cette personne. Lisez « Pour gagner », puis le bouton en bas.
+      </p>
 
       <ul className="grid grid-cols-3 gap-2">
         {CHARACTER_IDS.map((id) => {
