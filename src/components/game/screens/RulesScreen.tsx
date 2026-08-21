@@ -1,27 +1,28 @@
 import { Button } from "@/components/ui/button";
 import { ScreenFrame, StickyDock } from "@/components/game/chrome";
+import { STORY } from "@/lib/game/briefing";
 import { useGameStore } from "@/lib/game/store";
 
 const STEPS = [
   {
     n: "1",
-    title: "Choisissez un visage",
-    body: "Vous jouez un membre du Cercle. Son objectif devient le vôtre. Les autres sont des adversaires et des alliés — ils parlent et votent seuls.",
+    title: "Choisissez qui vous êtes",
+    body: "Un visage, un objectif. Les autres jouent chacun pour soi. Vous gagnez selon VOTRE mission, pas celle de l'héritier.",
   },
   {
     n: "2",
-    title: "Parlez à la Table",
-    body: "Deux actions par phase : poster, accuser, protéger, ou utiliser votre pouvoir. Chaque geste coûte. Lisez d'abord ce que les autres disent.",
+    title: "Lisez, puis parlez deux fois",
+    body: "À la Table, chacun parle. Vous avez 2 actions par phase : poster, accuser, protéger, ou votre pouvoir.",
   },
   {
     n: "3",
     title: "Votez",
-    body: "Chaque phase se clôt par un vote à deux options. La majorité l'emporte. Si votre camp gagne, votre influence monte. Sinon, elle baisse.",
+    body: "Deux options. La majorité l'emporte. Si votre camp gagne, votre influence monte. Sinon, elle baisse.",
   },
   {
     n: "4",
-    title: "Tenez la maison",
-    body: "Trois arcs, neuf votes. L'influence (0 à 100) est votre poids. À la fin, le Cercle dit qui a gagné — selon votre objectif, pas selon un score seul.",
+    title: "Tenez jusqu'au bout",
+    body: "3 arcs, 9 votes. L'influence va de 0 (ignoré) à 100 (la Table est à vous). À la fin, le jeu dit si VOUS avez gagné.",
   },
 ];
 
@@ -31,11 +32,10 @@ export function RulesScreen() {
 
   return (
     <ScreenFrame nav={false}>
-      <p className="text-[0.65rem] uppercase tracking-[0.22em] text-gold">Avant d'entrer</p>
+      <p className="text-[0.65rem] uppercase tracking-[0.22em] text-gold">L'histoire</p>
       <h1 className="mt-1 font-serif text-4xl font-medium leading-tight">Comment jouer</h1>
-      <p className="mt-3 text-sm leading-relaxed text-ivory">
-        Jeu solo. Une famille. Une Table. Vous prenez un siège et vous vous battez pour ce siège.
-      </p>
+      <p className="mt-4 text-sm leading-relaxed text-ivory">{STORY.fact}</p>
+      <p className="mt-3 text-sm leading-relaxed text-muted">{STORY.tonight}</p>
 
       <ol className="mt-8 space-y-4">
         {STEPS.map((step) => (

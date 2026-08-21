@@ -29,8 +29,8 @@ export function HomeScreen() {
             <br />
             Morelli
           </h1>
-          <p className="mx-auto max-w-[20rem] text-sm leading-relaxed text-muted">
-            Neuf visages. Trois arcs. Neuf votes. Choisissez qui vous êtes. Parlez. Trancher. L'influence décide qui tient la maison.
+          <p className="mx-auto max-w-[22rem] text-sm leading-relaxed text-muted">
+            En 1998, Paul a promis une terre et une voix au Mazoyeur. Ce soir, le créancier revient. Choisissez qui vous êtes. Neuf votes. L'influence décide.
           </p>
         </div>
         <div className="anim-rise flex w-full max-w-xs flex-col gap-3" style={{ animationDelay: "160ms" }}>

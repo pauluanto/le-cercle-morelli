@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Portrait, ScreenFrame, StickyDock } from "@/components/game/chrome";
-import { STRATEGY, situation } from "@/lib/game/briefing";
+import { STORY, STRATEGY, situation } from "@/lib/game/briefing";
 import { CHARACTERS } from "@/lib/game/data";
 import { useGameStore } from "@/lib/game/store";
 
@@ -24,22 +24,25 @@ export function BriefingScreen() {
         </div>
       </div>
 
-      <article className="mt-6 rounded-xl bg-panel p-4 hairline">
-        <p className="text-[0.65rem] uppercase tracking-[0.2em] text-gold">Objectif</p>
+      <article className="mt-6 rounded-xl bg-raised p-4 hairline-ivory">
+        <p className="text-[0.65rem] uppercase tracking-[0.2em] text-gold">L'histoire</p>
+        <p className="mt-2 text-sm leading-relaxed text-ivory">{STORY.fact}</p>
+      </article>
+
+      <article className="mt-4 rounded-xl bg-panel p-4 hairline">
+        <p className="text-[0.65rem] uppercase tracking-[0.2em] text-gold">Votre objectif</p>
         <p className="mt-2 font-serif text-2xl leading-tight text-ivory">{you.objective}</p>
-        <p className="mt-3 text-sm leading-relaxed text-ivory">
-          Vous gagnez si {you.winHow.charAt(0).toLowerCase() + you.winHow.slice(1)}
-        </p>
+        <p className="mt-3 text-sm leading-relaxed text-ivory">Vous gagnez si {you.winHow}</p>
       </article>
 
       <article className="mt-4 rounded-xl bg-raised p-4 hairline-ivory">
-        <p className="text-[0.65rem] uppercase tracking-[0.2em] text-gold">Comment jouer {you.name}</p>
+        <p className="text-[0.65rem] uppercase tracking-[0.2em] text-gold">Comment gagner</p>
         <p className="mt-2 text-sm leading-relaxed text-ivory">{st.play}</p>
         <p className="mt-3 text-sm leading-relaxed text-muted">
-          <span className="text-gold">Alliés.</span> {st.allies}
+          <span className="text-gold">Avec vous.</span> {st.allies}
         </p>
         <p className="mt-2 text-sm leading-relaxed text-muted">
-          <span className="text-gold">Attention.</span> {st.threats}
+          <span className="text-gold">Contre vous.</span> {st.threats}
         </p>
       </article>
 
@@ -49,15 +52,15 @@ export function BriefingScreen() {
         <ol className="mt-4 space-y-2 text-sm text-ivory">
           <li className="flex gap-3">
             <span className="font-serif text-xl leading-none text-gold">1</span>
-            Lisez le fil de la Table — chaque visage parle selon son objectif.
+            Lisez ce que chacun dit à la Table.
           </li>
           <li className="flex gap-3">
             <span className="font-serif text-xl leading-none text-gold">2</span>
-            Agissez deux fois : poster, accuser, protéger, ou votre pouvoir.
+            Parlez 2 fois (poster, accuser, protéger, ou pouvoir).
           </li>
           <li className="flex gap-3">
             <span className="font-serif text-xl leading-none text-gold">3</span>
-            Votez. Deux options. La majorité l'emporte. Votre influence monte ou descend.
+            Votez. Deux options. La majorité l'emporte.
           </li>
         </ol>
         <p className="mt-4 text-sm leading-relaxed text-gold">{sit.doNow}</p>

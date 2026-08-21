@@ -6,21 +6,21 @@ export const ARCS: Record<
 > = {
   1: {
     id: 1,
-    title: "La Dette d'Honneur",
-    kicker: "Une promesse revient.",
-    phases: { 1: "La convocation", 2: "La révélation", 3: "Le partage", 4: "Le bilan" },
+    title: "La Dette",
+    kicker: "1998 revient. On paie, ou on nie.",
+    phases: { 1: "Le créancier à la porte", 2: "Qu'est-ce qui est dû ?", 3: "Qui porte la dette ?", 4: "Le bilan" },
   },
   2: {
     id: 2,
     title: "La Fracture",
-    kicker: "Le second paraphe.",
-    phases: { 1: "Le second nom", 2: "La tisseuse", 3: "Deux tables", 4: "Le bilan" },
+    kicker: "Sébastien a signé. Jannie savait. La maison se fend.",
+    phases: { 1: "Le second nom", 2: "Jannie savait", 3: "Une maison, ou deux ?", 4: "Le bilan" },
   },
   3: {
     id: 3,
     title: "La Succession",
-    kicker: "Qui tient la Table.",
-    phases: { 1: "Le prix", 2: "Le Garant", 3: "La couronne", 4: "Le bilan" },
+    kicker: "On paie le créancier. On tranche Paul. On nomme demain.",
+    phases: { 1: "Le prix", 2: "Le titre de Paul", 3: "Qui parle demain ?", 4: "Le bilan" },
   },
 };
 
@@ -39,56 +39,56 @@ export const EXTRA_VOTES: Record<
   v4: {
     id: "v4",
     phase: 1,
-    title: "Le second paraphe",
+    title: "Lire le nom de Sébastien ?",
     proposal:
-      "Marie-Noël tient le nom effacé : Sébastien a signé en 1998. Le lire à la Table, c'est le brûler. Le sceller, c'est lui laisser une dette privée — et un levier.",
-    optionA: "Le lire à la Table",
-    optionB: "Le sceller",
+      "Marie-Noël a la preuve : Sébastien a signé la dette en 1998, avec Paul. Lire le nom à voix haute : tout le monde sait, Sébastien est brûlé. Cacher : il garde un secret — et un levier.",
+    optionA: "Lire le nom",
+    optionB: "Cacher le nom",
   },
   v5: {
     id: "v5",
     phase: 2,
-    title: "Jannie",
+    title: "Garder Jannie ?",
     proposal:
-      "La Tisseuse savait. Elle a tu les rencontres, les copies, les silences. L'écarter, c'est perdre celle qui recoud. La garder, c'est accepter qu'elle ait servi deux tables.",
+      "Jannie savait pour Sébastien et le Mazoyeur. Elle n'a pas tout dit. La garder : elle recoud encore les camps. L'écarter : plus de pont, plus de double jeu.",
     optionA: "La garder au centre",
-    optionB: "L'écarter du secret",
+    optionB: "L'écarter",
   },
   v6: {
     id: "v6",
     phase: 3,
-    title: "Un Cercle, ou deux",
+    title: "Une maison, ou deux ?",
     proposal:
-      "La maison ne tient plus d'une seule voix. Scinder la Table, c'est admettre la guerre. La tenir unie, c'est forcer des ennemis à s'asseoir.",
+      "La famille se fend. Un seul Cercle : tout le monde reste à la même table, même les ennemis. Deux tables : on admet la guerre, NanÔ a perdu.",
     optionA: "Un seul Cercle",
-    optionB: "Deux tables",
+    optionB: "Couper en deux",
   },
   v7: {
     id: "v7",
     phase: 1,
-    title: "Le prix du Mazoyeur",
+    title: "Comment payer le Mazoyeur ?",
     proposal:
-      "Le créancier ne partira pas sans paiement. Un siège au Cercle lui donne une voix pour toujours. La terre promise le paie et le renvoie — si la maison peut encore la céder.",
+      "Il ne part pas sans paiement. Un siège au Cercle : il vote pour toujours. La terre promise : on le paie et on le renvoie.",
     optionA: "Lui donner un siège",
-    optionB: "Céder la terre",
+    optionB: "Lui céder la terre",
   },
   v8: {
     id: "v8",
     phase: 2,
-    title: "Le titre de Paul",
+    title: "Paul reste-t-il Garant ?",
     proposal:
-      "Paul a porté le nom de Garant plus longtemps que certains n'ont vécu. Le lui retirer, c'est ouvrir la succession. Le lui laisser, c'est gouverner dans son ombre.",
-    optionA: "Le dépouiller du titre",
+      "Retirer le titre : la succession s'ouvre, Paul recule. Le lui laisser : on gouverne encore dans son ombre.",
+    optionA: "Retirer le titre",
     optionB: "Le laisser Garant",
   },
   v9: {
     id: "v9",
     phase: 3,
-    title: "La couronne",
+    title: "Qui parle demain ?",
     proposal:
-      "Dernier vote. La Table nomme celui qui parlera demain au nom de la maison — seul, ou dans un conseil qu'il ne pourra plus défaire.",
+      "Dernier vote. PA seul maître : une seule voix, la sienne. Un conseil : plusieurs têtes, personne n'est roi. C'est ici que chacun gagne ou perd.",
     optionA: "PA, seul maître",
-    optionB: "Un conseil restreint",
+    optionB: "Un conseil (plusieurs)",
   },
 };
 
@@ -100,26 +100,26 @@ export const EXTRA_SECRETS: {
 }[] = [
   {
     id: "s6",
-    title: "Le paraphe de Sébastien",
-    body: "À vingt-deux ans, Sébastien a signé sous Paul. Il n'était pas un témoin : il était un débiteur. C'est pour cela qu'il a vu Le Mazoyeur avant tout le monde.",
+    title: "Sébastien a signé",
+    body: "À 22 ans, Sébastien a signé sous Paul. Il n'était pas un témoin : il était déjà débiteur. C'est pour cela qu'il a vu le Mazoyeur en premier.",
     unlock: "v3",
   },
   {
     id: "s7",
-    title: "Les deux tables de Jannie",
-    body: "Jannie a porté des messages entre Paul et Sébastien pendant des années. Elle n'a jamais menti. Elle n'a jamais tout dit. C'est autre chose — et c'est plus dangereux.",
+    title: "Jannie entre les camps",
+    body: "Depuis des années, Jannie porte des messages entre Paul et Sébastien. Elle n'a pas menti. Elle n'a pas tout dit. C'est plus dangereux qu'un mensonge.",
     unlock: "v4",
   },
   {
     id: "s8",
     title: "La terre promise",
-    body: "La parcelle n'est pas un symbole. C'est une entrée, un cadastre, un droit de regard sur tout ce que la maison construira encore. Tiffany le sait. Paul fait semblant de l'oublier.",
+    body: "La parcelle n'est pas un symbole. C'est un cadastre, une entrée, un droit de regard sur ce que la maison construira. Tiffany le sait. Paul fait semblant d'oublier.",
     unlock: "v6",
   },
   {
     id: "s9",
-    title: "Le dernier levier",
-    body: "Si vous prenez la Table sans payer Le Mazoyeur, il ne criera pas. Il attendra que vos premiers alliés aient besoin d'un prêt. C'est ainsi qu'on reprend une maison sans y entrer.",
+    title: "Si on ne paie pas",
+    body: "Si vous prenez la Table sans payer le Mazoyeur, il ne criera pas. Il attendra que vos alliés aient besoin d'un prêt. C'est ainsi qu'on reprend une maison sans y entrer.",
     unlock: "v7",
   },
 ];

@@ -97,7 +97,7 @@ export function VoteScreen() {
     <ScreenFrame>
       <TopMeta title={def.title} kicker="Vote en cours" />
       <HowTo>
-        Deux options, pas plus. Les autres votent dans l'ombre. Choisissez en bas. Si votre camp l'emporte, votre influence monte. Le timer clôture tout seul.
+        Lisez l'enjeu. Deux options, en bas. La majorité l'emporte. Votre influence monte si votre camp gagne.
       </HowTo>
       <p className="text-sm leading-relaxed text-muted">{def.proposal}</p>
 
